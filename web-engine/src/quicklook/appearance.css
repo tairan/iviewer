@@ -1,0 +1,12 @@
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --iv-bg: #16191e;
+    --iv-fg: #e3e6ed;
+    --iv-heading: #f6f7fa;
+    --iv-code-bg: #242932;
+    --iv-border: #48505b;
+    --iv-accent: #84b8ff;
+    --iv-table-header: #242932;
+  }
+}

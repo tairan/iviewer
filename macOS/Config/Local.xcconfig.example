@@ -1,0 +1,5 @@
+// Copy to macOS/Config/Local.xcconfig, then enter your Xcode account's team ID.
+// Add your Apple Developer account in Xcode > Settings > Accounts.
+DEVELOPMENT_TEAM = YOUR_TEAM_ID
+CODE_SIGN_STYLE = Automatic
+CODE_SIGN_IDENTITY = Apple Development

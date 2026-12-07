@@ -1,0 +1,85 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+  PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.playwright-browsers
+jobs:
+  web-and-compliance:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-build
+      - uses: ./.github/actions/setup-webkit
+      - run: node scripts/generate-large-fixture.mjs
+      - run: make audit
+      - run: pnpm --dir web-engine run typecheck
+      - run: pnpm --dir web-engine test
+      - run: scripts/build-web.sh
+      - run: pnpm --dir web-engine run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: web-engine/playwright-report
+          if-no-files-found: ignore
+
+  macos-build-and-test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-build
+      - run: scripts/build-web.sh
+      - run: swift test
+        working-directory: macOS/iViewerCore
+      - name: Hosted XCTest
+        run: |
+          mkdir -p build
+          xcodebuild -project macOS/iViewer.xcodeproj -scheme iViewer -configuration Debug \
+            -derivedDataPath build/dd -resultBundlePath build/hosted.xcresult -destination 'platform=macOS' \
+            CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO test -only-testing:iViewerTests
+      - run: scripts/package-dmg.sh --sign-mode adhoc --skip-web-build --output-dir dist-packages
+      - run: scripts/package-mas.sh --dry-run --skip-web-build
+      - name: Verify distribution artifacts
+        working-directory: dist-packages
+        run: |
+          name="iViewer-$(<../VERSION)-universal"
+          test -s "$name.dmg"
+          test -s "$name.zip"
+          test -s SHA256SUMS.txt
+          shasum -a 256 -c SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: hosted-xcresult
+          path: build/hosted.xcresult
+          if-no-files-found: ignore
+
+  macos-ui-tests:
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+    runs-on: macos-15
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-build
+      - run: scripts/build-web.sh
+      - name: XCUITest
+        run: |
+          mkdir -p build
+          xcodebuild -project macOS/iViewer.xcodeproj -scheme iViewer -configuration Debug \
+            -derivedDataPath build/dd -resultBundlePath build/ui.xcresult -destination 'platform=macOS' \
+            -parallel-testing-enabled NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO test -only-testing:iViewerUITests
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: ui-xcresult
+          path: build/ui.xcresult
+          if-no-files-found: ignore

@@ -1,0 +1,16 @@
+name: Set up iViewer build tools
+description: Install the pinned pnpm, Node and frozen web dependencies
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@v4
+      with:
+        package_json_file: web-engine/package.json
+        standalone: true
+    - uses: actions/setup-node@v4
+      with:
+        node-version-file: .node-version
+        cache: pnpm
+        cache-dependency-path: web-engine/pnpm-lock.yaml
+    - run: pnpm --dir web-engine install --frozen-lockfile
+      shell: bash

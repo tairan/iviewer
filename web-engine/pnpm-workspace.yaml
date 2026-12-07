@@ -1,0 +1,5 @@
+# khroma 2.x omits its package license declaration.
+overrides:
+  'mermaid>khroma': 1.4.1
+allowBuilds:
+  esbuild: true

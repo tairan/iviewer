@@ -1,0 +1,11 @@
+name: Set up Playwright WebKit
+description: Cache and install the locked Playwright browser revision
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache@v4
+      with:
+        path: .playwright-browsers
+        key: webkit-${{ runner.os }}-${{ runner.arch }}-macos15-${{ hashFiles('web-engine/pnpm-lock.yaml') }}
+    - run: pnpm --dir web-engine exec playwright install webkit
+      shell: bash

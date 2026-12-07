@@ -1,0 +1,6 @@
+@import '../reader.css';
+@import './appearance.css';
+
+figure.code-block figcaption { font-weight: 600; padding: .5em 1em; }
+.quick-keyword { color: var(--iv-accent); font-weight: 600; }
+.truncated { margin-block: 2em; border-top: 1px solid var(--iv-border); padding-block: 1em; }

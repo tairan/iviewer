@@ -1,0 +1,44 @@
+iViewer is copyright 2026 iViewer contributors and is distributed under MIT.
+
+DOMPurify by Mario Heiderich, Cure53 and contributors is offered under
+MPL-2.0 OR Apache-2.0. iViewer selects Apache License, Version 2.0.
+JSZip by Stuart Knightley, David Duponchel, Franz Buchinger and António Afonso
+is used under its MIT option. pako by Vitaly Puzrin and Andrei Tuputcyn
+contains zlib code by Jean-loup Gailly and Mark Adler under the Zlib license.
+
+The 20 bundled KaTeX font faces are distributed unchanged under the SIL
+Open Font License 1.1 (OFL-1.1). Its permissive redistribution terms allow
+embedding fonts with a Mac App Store application when the copyright notices,
+reserved font names and license accompany the fonts. This exception applies
+only to font assets. Both bundles include LICENSE and THIRD_PARTY_NOTICES.txt.
+
+Web engine dependency attributions
+
+  markdown-it, markdown-it-emoji and markdown-it-footnote — Vitaly Puzrin,
+    Alex Kocharin and contributors (MIT)
+  markdown-it-task-lists — Revin Guillen (ISC)
+  yaml — Eemeli Aro and contributors (ISC)
+  Shiki — Pine Wu, Anthony Fu and contributors (MIT)
+  KaTeX — Khan Academy and contributors (MIT)
+  Temml — Ron Kok and contributors (MIT)
+  docx — Dolan Miu and contributors (MIT)
+  Mermaid — Knut Sveidqvist and contributors (MIT)
+  Vega, Vega-Lite, Vega Interpreter and Vega-Embed — University of Washington Interactive
+    Data Lab and contributors (BSD-3-Clause)
+  graphlib-dot and Dagre — Chris Pettitt and contributors (MIT)
+  fast-xml-parser — Amit Kumar Gupta and contributors (MIT)
+  @antv/infographic — AntV and contributors (MIT)
+
+Development tools include TypeScript and Playwright (Apache-2.0), Vite,
+Vitest, jsdom and DefinitelyTyped declarations (MIT). Exact versions and
+transitive dependencies are recorded in web-engine/pnpm-lock.yaml. The
+installed distributions carry their respective license texts and notices.
+The application bundles the rendering and export libraries locally. Quick Look
+uses its own Markdown renderer, local KaTeX and the system math fonts.
+
+DOT dependency selection
+
+@viz-js/viz provides an MIT JavaScript wrapper around an embedded Graphviz
+binary. Graphviz is distributed under the Eclipse Public License. The
+Phase 1 DOT dependencies are @dagrejs/graphlib-dot for parsing and
+@dagrejs/dagre for layout. https://graphviz.org/license/
