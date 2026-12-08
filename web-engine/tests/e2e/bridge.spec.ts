@@ -91,7 +91,7 @@ test('L2-02 math isolates malformed input', async ({ page }) => {
   await expect(page.locator('.math-error')).toContainText('invalidcommand');
   await expect(page.getByText('The following paragraph must remain readable.')).toBeVisible();
 });
-test('L2-03 all six diagram engines render visible local SVG', async ({ page }) => {
+test('L2-03 all diagram engines render visible local SVG', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => {
@@ -99,8 +99,7 @@ test('L2-03 all six diagram engines render visible local SVG', async ({ page }) 
   });
   await render(page, diagrams);
   const blocks = page.locator('figure');
-  await expect(blocks).toHaveCount(9);
-  expect(await blocks.last().locator('svg').count()).toBe(0);
+  await expect(blocks).toHaveCount(18);
   for (const b of await blocks.all()) {
     await b.scrollIntoViewIfNeeded();
     const svg = b.locator(':scope > svg');
@@ -108,9 +107,16 @@ test('L2-03 all six diagram engines render visible local SVG', async ({ page }) 
     const bounds = await svg.boundingBox();
     expect(bounds!.width).toBeGreaterThan(0);
     expect(bounds!.height).toBeGreaterThan(0);
-    await expect(svg.locator('path,rect,polygon,circle').first()).toBeAttached();
+    await expect(svg.locator('path,rect,polygon,circle,ellipse,line,polyline').first()).toBeAttached();
   }
-  await expect(page.locator('[data-type=infographic] svg')).toContainText('Publish');
+  await expect(page.locator('[data-type="infographic"] svg')).toContainText('Publish');
+  await expect(page.locator('[data-type="plantuml"] svg').nth(0)).toContainText('Submission sequence');
+  await expect(page.locator('[data-type="plantuml"] svg').nth(1)).toContainText('Document');
+  await expect(page.locator('[data-type="plantuml"] svg').nth(2)).toContainText('Prepare draft');
+  await expect(page.locator('[data-type="plantuml"] svg').nth(3)).toContainText('Published');
+  await expect(page.locator('[data-type="plantuml"] svg').nth(4)).toContainText('Publication');
+  await expect(page.locator('[data-type="echarts"] svg')).toContainText('Publication stages');
+  await expect(page.locator('[data-type="svg"] svg')).toContainText('Offline SVG');
   expect(errors).toEqual([]);
 });
 test('L2-04 lightbox zoom, SVG and PNG save', async ({ page }) => {
@@ -132,6 +138,21 @@ test('L2-04 lightbox zoom, SVG and PNG save', async ({ page }) => {
     const data = Buffer.from((await messages(page, 'saveImage')).at(-1)!.payload.base64, 'base64');
     if (label === 'SVG') expect(data.toString()).toContain('<svg');
     else expect(data.subarray(1, 4).toString()).toBe('PNG');
+  }
+  await page.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible();
+});
+test('PlantUML lightbox saves SVG and PNG', async ({ page }) => {
+  await render(page, diagrams);
+  const sequence = page.locator('[data-type="plantuml"]').first();
+  await sequence.scrollIntoViewIfNeeded();
+  await expect(sequence.locator(':scope > svg')).toBeVisible();
+  await sequence.locator(':scope > svg').click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toBeVisible();
+  for (const label of ['SVG', 'PNG']) {
+    await dialog.getByRole('button', { name: 'Save ' + label }).click();
+    await expect.poll(async () => (await messages(page, 'saveImage')).at(-1)?.payload.filename).toMatch(new RegExp('\\.' + label + '$', 'i'));
   }
   await page.keyboard.press('Escape');
   await expect(dialog).not.toBeVisible();
@@ -365,7 +386,7 @@ test('Export from source view hydrates every offscreen diagram', async ({ page }
   await dispatch(page, { type: 'setViewMode', payload: { mode: 'raw' } });
   const zip = await JSZip.loadAsync(await exported(page, 'docx'));
   const media = zip.file(/^word\/media\/.*\.png$/);
-  expect(media).toHaveLength(9);
+  expect(media).toHaveLength(18);
   for (const f of media) {
     const b = await f.async('nodebuffer');
     expect(b.readUInt32BE(16)).toBeGreaterThan(1);
@@ -494,6 +515,13 @@ test('L2-12 Slidev deck navigation and rendered slides', async ({ page }) => {
   await expect(counter).toBeHidden();
   await expect(page.locator('main h1')).toHaveCount(5);
 });
+test('Disabled diagram engines fall back to highlighted source blocks', async ({ page }) => {
+  await dispatch(page, { type: 'setPreferences', payload: { ...defaults, disabledDiagrams: ['plantuml', 'echarts', 'svg'] } });
+  await renderText(page, '```plantuml\nA --> B\n```\n\n```echarts\n{}\n```\n\n```svg\n<svg/>\n```');
+  await expect(page.locator('.diagram-block')).toHaveCount(0);
+  await expect(page.locator('.code-block')).toHaveCount(3);
+});
+
 test('L2-13 sanitized content, scoped assets, empty documents and isolated failures', async ({
   page,
 }) => {
@@ -508,6 +536,7 @@ test('L2-13 sanitized content, scoped assets, empty documents and isolated failu
   await render(page, '08-edge-cases/empty.md');
   await expect(page.locator('main')).toContainText('empty');
   await render(page, '08-edge-cases/broken-diagrams.md');
+  await expect(page.locator('figure')).toHaveCount(10);
   for (const b of await page.locator('figure').all()) {
     await b.scrollIntoViewIfNeeded();
     await expect(b.locator('.diagram-error summary')).toContainText('View source');

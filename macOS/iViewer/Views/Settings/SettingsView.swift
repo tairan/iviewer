@@ -86,9 +86,9 @@ struct SettingsView: View {
                 Toggle("Wrap long code lines", isOn: $preferences.values.render.wrapCode)
                 Toggle("Show frontmatter card", isOn: $preferences.values.render.showFrontmatter)
                 Section("Diagram engines") {
-                    ForEach(["mermaid", "vega", "graphviz", "drawio", "canvas", "infographic"], id: \.self) { engine in
+                    ForEach(["mermaid", "vega", "graphviz", "drawio", "canvas", "infographic", "plantuml", "echarts", "svg"], id: \.self) { engine in
                         Toggle(
-                            engine.capitalized,
+                            ["mermaid": "Mermaid", "vega": "Vega", "graphviz": "Graphviz", "drawio": "draw.io", "canvas": "Canvas", "infographic": "Infographic", "plantuml": "PlantUML", "echarts": "ECharts", "svg": "SVG"][engine] ?? engine.capitalized,
                             isOn: Binding(
                                 get: { !preferences.values.render.disabledDiagrams.contains(engine) },
                                 set: { on in

@@ -63,6 +63,7 @@ final class ReaderTests: XCTestCase {
             tab.openSelected(fixture("02-diagrams-all.md"))
             let diagrams = [
                 "mermaid", "mermaid", "mermaid", "vega-lite", "graphviz", "graphviz", "drawio", "canvas", "infographic",
+                "vega", "drawio", "plantuml", "plantuml", "plantuml", "plantuml", "plantuml", "echarts", "svg",
             ]
             for (index, kind) in diagrams.enumerated() {
                 try await waitFor("F02 \(kind) SVG at index \(index)") {

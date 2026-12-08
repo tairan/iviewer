@@ -21,4 +21,26 @@ digraph { a -> ;
 {"nodes":[{"id":}]}
 ```
 
+```plantuml
+@startuml
+class Broken {
+@enduml
+```
+
+```echarts
+{"series": [}
+```
+
+```svg
+<svg><rect></svg>
+```
+
+```infographic
+infographic unknown-template
+```
+
+```vega
+{"mark": [}
+```
+
 The final paragraph survives every diagram failure.

@@ -28,7 +28,8 @@ export function metadataCard(meta: Record<string, unknown>, language?: string) {
 export function diagramType(language: string, code: string) {
   if (language === 'dot') return 'graphviz';
   if (language === 'xml' && /<(?:mxfile|mxGraphModel)\b/.test(code)) return 'drawio';
-  return ['mermaid', 'vega', 'vega-lite', 'graphviz', 'drawio', 'canvas', 'infographic'].includes(language) ? language : undefined;
+  if (['plantuml', 'puml', 'uml'].includes(language)) return 'plantuml';
+  return ['mermaid', 'vega', 'vega-lite', 'graphviz', 'drawio', 'canvas', 'infographic', 'echarts', 'svg'].includes(language) ? language : undefined;
 }
 export function applyAlerts(tokens: Token[]) {
   for (const [index, token] of tokens.entries()) {

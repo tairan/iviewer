@@ -6,6 +6,7 @@ import { installBridge, defaults, type Annotation } from '../src/core/bridge';
 import { toc } from '../src/core/toc';
 import { locate, exportAnnotationsMarkdown } from '../src/features/remark';
 import { splitSlides } from '../src/features/slidev';
+import { diagramType } from '../src/core/markdown';
 import { themes, applyTheme } from '../src/themes';
 const fixture = (name: string) => readFileSync('../fixtures/' + name, 'utf8');
 function parsed(md: string, options?: Parameters<typeof parseDocument>[1]) {
@@ -57,6 +58,22 @@ describe('Markdown pipeline', () => {
     const root = parsed('![arch](../04-local-assets/images/arch.png)\n![denied](../../../etc/passwd)', { baseDir: '/fixtures/08-edge-cases' });
     expect(root.querySelector('img')?.getAttribute('src')).toBe('iviewer-local://asset?path=%2Ffixtures%2F04-local-assets%2Fimages%2Farch.png');
     expect(root.querySelectorAll('img')[1].hasAttribute('src')).toBe(false);
+  });
+  it('recognizes all diagram aliases and XML draw.io auto-detection', () => {
+    expect(diagramType('plantuml', 'A --> B')).toBe('plantuml');
+    expect(diagramType('puml', 'A --> B')).toBe('plantuml');
+    expect(diagramType('uml', 'A --> B')).toBe('plantuml');
+    expect(diagramType('echarts', '{}')).toBe('echarts');
+    expect(diagramType('svg', '<svg/>')).toBe('svg');
+    expect(diagramType('xml', '<mxGraphModel/>')).toBe('drawio');
+    expect(diagramType('xml', '<root/>')).toBeUndefined();
+  });
+  it('falls back to highlighted source when each diagram engine is disabled', () => {
+    const source = ['plantuml', 'echarts', 'svg', 'vega', 'vega-lite', 'graphviz', 'drawio', 'canvas', 'infographic']
+      .map(language => `\`\`\`${language}\n{}\n\`\`\``).join('\n\n');
+    const root = parsed(source, { disabled: ['plantuml', 'echarts', 'svg', 'vega', 'graphviz', 'drawio', 'canvas', 'infographic'] });
+    expect(root.querySelectorAll('.diagram-block')).toHaveLength(0);
+    expect(root.querySelectorAll('.code-block')).toHaveLength(9);
   });
   it('recognizes three nonempty delimiter-only slides', () => {
     expect(parseDocument('# One\n\n---\n\nTwo\n\n---\n\n# Three').hasSlidev).toBe(true);

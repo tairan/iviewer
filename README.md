@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/tairan/iviewer/actions/workflows/ci.yml/badge.svg)](https://github.com/tairan/iviewer/actions/workflows/ci.yml) [![Release](https://github.com/tairan/iviewer/actions/workflows/release.yml/badge.svg)](https://github.com/tairan/iviewer/actions/workflows/release.yml)
 
-iViewer is an offline Markdown reader for macOS 13 and later. The web engine renders local documents with syntax highlighting, equations and six diagram types. It provides annotations, presentations, and Word, HTML and rich-text exports through the native bridge. The embedded Finder Quick Look extension uses a separate lightweight renderer. Both targets use App Sandbox and bundle their reader assets locally. The project uses the MIT license.
+iViewer is an offline Markdown reader for macOS 13 and later. The web engine renders local documents with syntax highlighting, equations and Mermaid, Vega, Graphviz, draw.io, Canvas, Infographic, PlantUML, ECharts and SVG diagrams. It provides annotations, presentations, and Word, HTML and rich-text exports through the native bridge. The embedded Finder Quick Look extension uses a separate lightweight renderer. Both targets use App Sandbox and bundle their reader assets locally. The project uses the MIT license.
 
 ## Install
 

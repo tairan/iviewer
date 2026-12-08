@@ -70,7 +70,7 @@ iviewer/
 │   └── E2E_ACCEPTANCE_PLAN.md           # E2E 验收规划与测试矩阵
 ├── fixtures/                            # 统一测试样本库（供 Web & XCUITest & 手动复用）
 │   ├── 01-gfm-basics.md
-│   ├── 02-diagrams-all.md               # Mermaid / Vega / Graphviz / draw.io / Canvas / Infographic
+│   ├── 02-diagrams-all.md               # Mermaid / Vega / Graphviz / draw.io / Canvas / Infographic / PlantUML / ECharts / SVG
 │   ├── 03-math-latex.md                 # 行内/块级/矩阵/错误降级公式
 │   ├── 04-local-assets/                 # 含相对图片与跨文档 .md 链接
 │   ├── 05-slidev-deck.md                # Slidev 演示文档
@@ -98,7 +98,10 @@ iviewer/
 │   │   │   ├── graphviz.ts              # @viz-js/viz (WASM 离线)
 │   │   │   ├── drawio.ts                # 自研 MIT mxGraphModel XML -> SVG 渲染器
 │   │   │   ├── canvas.ts                # JSON Canvas 节点连线画布渲染器
-│   │   │   └── infographic.ts           # @antv/infographic 信息图渲染器
+│   │   │   ├── infographic.ts           # @antv/infographic 信息图渲染器
+│   │   │   ├── plantuml.ts              # 自研 MIT PlantUML 语法到 SVG 渲染器
+│   │   │   ├── echarts.ts               # Apache-2.0 ECharts 离线 SVG 渲染器
+│   │   │   └── svg.ts                   # fenced SVG 校验、尺寸补全与净化
 │   │   ├── features/
 │   │   │   ├── lightbox.ts              # 图表/图片缩放平移与 PNG/SVG 导出
 │   │   │   ├── remark.ts                # 划词批注 (TextQuoteSelector 锚定)
@@ -159,6 +162,9 @@ iviewer/
 | draw.io 图表 | **自研 `drawio.ts` (MIT)**（基于 `pako` MIT/Zlib + `fast-xml-parser` MIT） | **MIT** | **关键避坑**：绕开 `@markdown-viewer/drawio2svg`（GPL-3.0）；解压 `<diagram>` deflate-raw 内容解析 `mxGraphModel` 几何与连线输出高清 SVG（复杂自定义 shape 支持降级提示与源码查看） |
 | JSON Canvas | **自研 `canvas.ts` (MIT)** | **MIT** | 规范简单的 JSON Canvas 1.0 格式（nodes + edges），SVG 渲染清晰轻巧且支持节点内 Markdown 渲染 |
 | Infographic | `@antv/infographic` | **MIT** | 信息图声明式语法离线渲染 |
+| PlantUML | **自研 `plantuml.ts`** + `@dagrejs/dagre` | **MIT** | 离线支持时序、类、活动、状态、用例、组件与思维导图 SVG |
+| ECharts | `echarts` + `zrender` | **Apache-2.0 / BSD-3-Clause** | 模块化 SVG 渲染，严格 JSON 解析且禁止网络资源 |
+| fenced SVG | **自研 `svg.ts`** + `fast-xml-parser` | **MIT** | XML 校验、尺寸补全与 DOMPurify 净化 |
 
 KaTeX 代码采用 MIT。随包发布的 20 款 KaTeX 字体采用 SIL Open Font License 1.1（OFL-1.1）。该宽松许可证允许随 Mac App Store 应用嵌入、再分发字体；应用和 Quick Look 扩展均附带 `LICENSE` 和 `THIRD_PARTY_NOTICES.txt`，保存版权、保留字体名称和完整条款。OFL 白名单仅适用于经审计的字体文件。审计同时核对构建产物中的独立字体及内嵌字体。
 

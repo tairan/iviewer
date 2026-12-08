@@ -150,6 +150,9 @@
 4. **draw.io**：解析 `.drawio` / XML 代码块或内联引用并渲染为高清 SVG。
 5. **Canvas**：JSON Canvas 知识图谱与节点连线画布渲染。
 6. **Infographic**：信息图语法可视化渲染。
+7. **PlantUML**：离线渲染时序、类、活动、状态、用例、组件、部署与思维导图。
+8. **ECharts**：严格 JSON 配置的柱状、折线、饼、散点、雷达等 SVG 图表，禁止执行配置中的 JavaScript。
+9. **SVG**：渲染经过 XML 校验、尺寸补全和安全净化的 fenced SVG。
 
 > **容错与性能要求**：单个图表渲染失败仅在对应块内展示错误信息及「查看源码」切换，不影响其他内容；长文档中的图表采用视口懒渲染（IntersectionObserver），避免打开百页文档时瞬间卡死。
 
@@ -207,7 +210,7 @@
   - 表格完整转换为 Word 原生表格（含表头样式与边框）；
   - 代码块保留语法高亮配色与底纹边框；
   - LaTeX 公式转换为 **Word 原生可编辑公式对象（OMML）**；
-  - Mermaid / Vega / Graphviz / draw.io / Canvas / Infographic 图表与本地图片全部按高清分辨率（默认 300 DPI / 2x-3x）嵌入文档，避免模糊；
+  - Mermaid / Vega / Graphviz / draw.io / Canvas / Infographic / PlantUML / ECharts / SVG 图表与本地图片全部按高清分辨率（默认 300 DPI / 2x-3x）嵌入文档，避免模糊；
   - 导出过程展示非阻塞进度提示，完成后弹出系统轻提示并支持点击 **「在 Finder 中显示」**。
 
 #### 5.2 导出 PDF 与原生打印（`Cmd+P`）
@@ -262,7 +265,7 @@
 采用标准 macOS 多标签 `Settings` 窗口，共 5 个面板：
 1. **通用**：语言设置（跟随系统 / 简体中文 / English）、文件变更自动刷新开关、启动时行为（恢复上次窗口 / 打开欢迎页）、大文档自动懒加载阈值。
 2. **外观与排版**：外观模式（跟随系统 / 浅色 / 深色）、浅色默认主题、深色默认主题、版心宽度、正文字体（中文/西文）与代码字体、默认缩放比例。
-3. **渲染**：行号开关、代码块自动换行、Frontmatter 卡片展示开关、各图表引擎独立开关（Mermaid / Vega / Graphviz / draw.io / Canvas / Infographic）。
+3. **渲染**：行号开关、代码块自动换行、Frontmatter 卡片展示开关、各图表引擎独立开关（Mermaid / Vega / Graphviz / draw.io / Canvas / Infographic / PlantUML / ECharts / SVG）。
 4. **导出**：PDF 默认纸张大小与页边距、Word 导出图表清晰度（标准 2x / 高清 3x）、导出完成后是否自动在 Finder 中显示。
 5. **权限与隐私**：已授权文件夹（Security-Scoped Bookmarks）管理列表（查看/添加/移除）、一键清理渲染缓存与批注缓存、终端唤起命令复制、离线零收集隐私说明。
 

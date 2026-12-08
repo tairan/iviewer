@@ -25,7 +25,7 @@
 | 样本编号 | 文件/目录 | 覆盖场景 |
 | :--- | :--- | :--- |
 | `F01` | `01-gfm-basics.md` | H1~H6 层级、YAML Frontmatter、复杂表格、任务列表、脚注、Alerts/Callouts、Emoji、10+ 语言代码块 |
-| `F02` | `02-diagrams-all.md` | 同文档包含 **Mermaid（流/时序/甘特）、Vega-Lite、Graphviz DOT、draw.io XML、JSON Canvas、Infographic** 全部 6 种图表 |
+| `F02` | `02-diagrams-all.md` | 同文档包含 **Mermaid（流/时序/甘特）、Vega / Vega-Lite、Graphviz DOT、draw.io XML、JSON Canvas、Infographic、PlantUML、ECharts、SVG** 全部图表引擎 |
 | `F03` | `03-math-latex.md` | 行内公式、块级方程组、矩阵、积分求和、希腊字母 + 1 个故意语法错误的公式（验证降级不崩页） |
 | `F04` | `04-local-assets/` | `index.md` 引用 `./images/arch.png`、`./images/logo.svg` 及相对链接 `./sub/detail.md`、`#anchor`、外部 `https://` 链接 |
 | `F05` | `05-slidev-deck.md` | 含 Slidev frontmatter 与 5 页 `---` 幻灯片（含代码高亮与 Mermaid 图表） |
@@ -55,7 +55,7 @@
 | :--- | :--- | :--- |
 | `L2-01` | 模块 2.1 / 2.2 | 加载 `F01`：断言 Frontmatter 渲染为可折叠卡片；GFM 表格/任务列表/Alerts 渲染正确；代码块 Shiki 高亮生效且点击「复制」发出 `copyText` 消息 |
 | `L2-02` | 模块 2.3 | 加载 `F03`：断言合法公式生成 `.katex` DOM；非法公式局部降级展示错误提示且同页其余公式正常渲染 |
-| `L2-03` | 模块 2.4 | 加载 `F02`：滚动触发懒渲染，断言 6 类图表（Mermaid / Vega-Lite / Graphviz / draw.io / Canvas / Infographic）均输出非空 `<svg>` 且 `boundingBox.width > 0 && height > 0`，无控制台未捕获异常 |
+| `L2-03` | 模块 2.4 | 加载 `F02`：滚动触发懒渲染，断言 Mermaid / Vega / Vega-Lite / Graphviz / draw.io / Canvas / Infographic / PlantUML / ECharts / SVG 均输出非空本地 `<svg>` 且 `boundingBox.width > 0 && height > 0`，无控制台未捕获异常 |
 | `L2-04` | 模块 2.5 | 点击 `F02` 中 Mermaid 图表：断言 Lightbox 弹出；滚轮缩放改变 transform scale；点击 1:1 重置；点击「另存为 SVG/PNG」触发合法 base64 回调；按 `ESC` 关闭 |
 | `L2-05` | 模块 2.6 | 切换 `Raw` 视图：断言显示原始 Markdown 行号与高亮文本；切回 `Rendered` 恢复正常 |
 | `L2-06` | 模块 3.1 / 3.2 | 加载 `F01`：验证 `tocUpdated` 返回完整层级树；滚动正文触发 `activeHeadingChanged`；触发搜索 `query` 断言高亮数量准确、支持大小写切换及上下跳转 |
@@ -65,7 +65,7 @@
 | `L2-10` | 模块 5.3 | 对 `F09` 执行 `exportRequest(html)`：断言导出单文件 HTML 内联 CSS 与图片/SVG，独立在无网浏览器页面打开无任何网络请求且视觉完整 |
 | `L2-11` | 模块 6.1 | 开启 Remark 模式：划选文本创建 2 条批注 → 模拟正文前部插入 3 行并热刷新 → 断言批注模糊重锚定成功；导出 Markdown 审阅意见断言包含引用原文与批注内容 |
 | `L2-12` | 模块 6.2 | 加载 `F05`：断言 `hasSlidev === true`；切入 Slidev 模式按右方向键翻页至第 5 页、左键回退、`ESC` 退出 |
-| `L2-13` | 安全与边界 | 加载 `F06` 与 `F08`：断言 0 次 JS 执行（`window.__xss` 未定义）、路径穿越被拦截；空文件/损坏图表语法显示友好降级提示，页面不白屏 |
+| `L2-13` | 安全与边界 | 加载 `F06` 与 `F08`：断言 0 次 JS 执行（`window.__xss` 未定义）、路径穿越被拦截；空文件、损坏 Mermaid / Vega / PlantUML / ECharts / SVG / Infographic 语法显示友好降级提示，页面不白屏 |
 
 ---
 

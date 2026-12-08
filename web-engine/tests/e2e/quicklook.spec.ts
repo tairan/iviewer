@@ -22,7 +22,7 @@ test('Static Quick Look reply renders offline in dark mode', async ({ page }) =>
   await expect(page.locator('.katex')).toHaveCount(5);
   await expect(page.locator('.math-error')).toHaveCount(1);
   await render('02-diagrams-all.md', true);
-  await expect(page.locator('figure figcaption')).toHaveCount(9);
+  await expect(page.locator('figure figcaption')).toHaveCount(18);
   await expect(page.locator('footer')).toHaveText('Document truncated for Quick Look — press Return or open in iViewer for full view & diagrams.');
   await render('06-xss-security.md');
   await expect(page.locator('script,[href^="javascript:" i],[src^="javascript:" i]')).toHaveCount(0);

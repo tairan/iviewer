@@ -8,6 +8,9 @@ const engines = {
   drawio: () => import('./drawio'),
   canvas: () => import('./canvas'),
   infographic: () => import('./infographic'),
+  plantuml: () => import('./plantuml'),
+  echarts: () => import('./echarts'),
+  svg: () => import('./svg'),
 };
 type Kind = keyof typeof engines;
 interface Diagram {
